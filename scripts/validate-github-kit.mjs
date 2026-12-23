@@ -349,7 +349,9 @@ for (const [label, rel, required] of [
 const kitReadme = path.join(base, 'README.md');
 if (exists(kitReadme)) {
   const kr = read(kitReadme);
-  if (!kr.includes('docs/28-github-repo-blueprint-and-launch.md') || !kr.includes('docs/29-repo-config-bots-and-templates.md') || !kr.includes('docs/30-standards-verification-and-free-bots.md') || !kr.includes('docs/31-free-plan-hardening-pages-and-must-haves.md')) {
+  // README may link the English copies under docs/en/; treat them as the same docs.
+  const krDocs = kr.replace(/docs\/en\//g, 'docs/');
+  if (!krDocs.includes('docs/28-github-repo-blueprint-and-launch.md') || !krDocs.includes('docs/29-repo-config-bots-and-templates.md') || !krDocs.includes('docs/30-standards-verification-and-free-bots.md') || !krDocs.includes('docs/31-free-plan-hardening-pages-and-must-haves.md')) {
     warnings.push('templates/github/README.md should reference docs 28, 29, 30, and 31');
   }
   if (!kr.includes('validate-github-kit.mjs')) {

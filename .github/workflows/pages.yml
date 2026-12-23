@@ -28,7 +28,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
-      - name: Build static docs site (README + docs/*.md, zero dependencies)
+      - name: Build bilingual static docs site (English default + Arabic, zero dependencies)
+        env:
+          SITE_URL: https://omix01.github.io/evifact
         run: node scripts/build-pages.mjs
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
