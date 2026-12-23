@@ -15,7 +15,7 @@ jobs:
     steps:
       # Either allow GitHub Actions to create pull requests in repository settings,
       # or use a dedicated GitHub App token (preferred). Pin to a full commit SHA.
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
