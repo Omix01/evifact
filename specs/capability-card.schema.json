@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evifact.dev/specs/capability-card.schema.json",
+  "title": "Evifact Capability Card v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["card_format", "id", "v", "name", "when", "in", "effect", "ok", "p95_ms", "href"],
+  "properties": {
+    "card_format": { "const": "evifact.card/v1" },
+    "id": { "type": "string" },
+    "v": { "type": "string" },
+    "name": { "type": "string" },
+    "when": { "type": "string" },
+    "in": { "type": "array", "items": { "type": "string" } },
+    "effect": { "type": "string", "enum": ["read", "read-session", "write", "write-approval", "exec"] },
+    "ok": { "type": "number", "minimum": 0, "maximum": 1 },
+    "p95_ms": { "type": "number", "minimum": 0 },
+    "href": { "type": "string", "pattern": "^evifact://" }
+  }
+}

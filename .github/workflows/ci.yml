@@ -1,0 +1,48 @@
+name: ci-gate
+
+# Code-era gate (M0+). Guards skip cleanly until Cargo.toml / package.json exist,
+# so enabling it early does not break the Design Preview phase.
+# Reference: docs/11-testing-ops-and-compatibility.md, docs/16-runtime-and-verification.md
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      # Pin to full commit SHAs before enabling.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Rust fmt, clippy, test (when Cargo.toml exists)
+        shell: bash
+        run: |
+          if [ ! -f Cargo.toml ]; then echo "No Cargo.toml yet — skipping Rust gate."; exit 0; fi
+          rustup component add rustfmt clippy
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      # Pin to full commit SHAs before enabling.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Node tests (when package.json exists)
+        shell: bash
+        run: |
+          if [ ! -f package.json ]; then echo "No package.json yet — skipping Node gate."; exit 0; fi
+          npm ci
+          npm test --if-present

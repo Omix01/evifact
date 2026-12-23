@@ -1,0 +1,102 @@
+# Canonical label set for Evifact.
+# Colors are GitHub-style 6-digit hex. Sync with a label-sync action or `gh label`.
+
+# Type
+- name: bug
+  color: d73a4a
+  description: Something does not work as specified
+- name: feature
+  color: a2eeef
+  description: New capability or behavior proposal
+- name: docs
+  color: 0075ca
+  description: Documentation, ADR, or reference updates
+- name: spec
+  color: 5319e7
+  description: Schema, EBNF, or template change
+- name: security
+  color: b60205
+  description: Threat model, hardening, or security fix (never for active vuln details)
+- name: design-rfc
+  color: fbca04
+  description: Architecture or decision proposal needing consensus
+- name: integration
+  color: c5def5
+  description: Adapter or protocol integration request
+- name: dependencies
+  color: 0366d6
+  description: Dependency updates
+
+# Triage and status
+- name: needs-triage
+  color: ededed
+  description: Waiting for maintainer triage
+- name: needs-info
+  color: d4c5f9
+  description: Waiting for more information from the reporter
+- name: needs-design
+  color: f9d0c4
+  description: Needs a design RFC or ADR before implementation
+- name: needs-decision
+  color: e99695
+  description: Blocked on a maintainer decision
+- name: blocked
+  color: 000000
+  description: Cannot proceed until another issue or decision is resolved
+- name: good first issue
+  color: 7057ff
+  description: Small, well-scoped contribution for a new contributor
+- name: help wanted
+  color: 008672
+  description: Maintainers welcome help from the community
+- name: stale
+  color: ffffff
+  description: No activity for a while; only applied to needs-info items
+
+# Priority (best effort, not an SLA)
+- name: p0
+  color: b60205
+  description: Critical — data loss, security, or blocks all work
+- name: p1
+  color: d93f0b
+  description: High — blocks a milestone gate
+- name: p2
+  color: fbca04
+  description: Normal — planned work
+
+# Areas
+- name: area-core
+  color: 1d76db
+  description: Rust core, language, VM, runtime
+- name: area-security
+  color: b60205
+  description: Policy, approvals, sandboxing, crypto, ledger
+- name: area-bridge
+  color: 006b75
+  description: Browser fabric and protocol bridges
+- name: area-adapters
+  color: 006b75
+  description: Integration adapters and contracts
+- name: area-registry
+  color: 006b75
+  description: Registry, distribution, signing
+- name: area-studio
+  color: 1d76db
+  description: Studio and SDK
+- name: area-docs
+  color: 0075ca
+  description: Documentation, templates, standards register
+- name: area-ci
+  color: ededed
+  description: CI, workflows, repository automation
+
+# Escalation
+- name: needs-maintainer
+  color: e99695
+  description: Escalated to a maintainer
+- name: duplicate
+  color: cfd3d7
+  description: Duplicate of another issue
+- name: wontfix
+  color: ffffff
+  description: Intentionally not planned

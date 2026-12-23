@@ -1,0 +1,26 @@
+name: typos
+
+# Free, stateless spell checker for code and docs (no external service, no token).
+# Reference: https://github.com/crate-ci/typos/blob/master/docs/github-action.md
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: typos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spelling:
+    runs-on: ubuntu-latest
+    steps:
+      # Pin to a full commit SHA before enabling.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      # Version observed in upstream docs (Dec 2026); pin the SHA of the current release.
+      - uses: crate-ci/typos@512fc24f32f44ab01972217aaaf3dc86ec234d53

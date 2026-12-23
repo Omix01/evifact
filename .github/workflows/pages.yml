@@ -1,0 +1,51 @@
+name: pages
+
+# Free GitHub Pages deploy from docs/ (public repos on GitHub Free).
+# Docs: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+# One-time setup: Settings → Pages → Build and deployment → Source → GitHub Actions.
+# Free-plan limits (verified Dec 2026): 1 GB published site, ~100 GB/month soft
+# bandwidth, 10-minute deploy timeout, 10 builds/hour soft limit from a branch
+# (no build limit with a custom Actions workflow). No paid services are used.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Pin to full commit SHAs before enabling (current majors verified Dec 2026).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Build static docs site (README + docs/*.md, zero dependencies)
+        run: node scripts/build-pages.mjs
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

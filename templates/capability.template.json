@@ -1,0 +1,83 @@
+{
+  "ir_version": "evifact.ir/v1",
+  "capability_id": "cap_example_read_account_balance",
+  "version": "0.1.0",
+  "name": "read_account_balance",
+  "when_to_use": "اقرأ رصيد الحساب من تطبيق Example بعد تسجيل الدخول",
+  "target": {
+    "kind": "web-origin",
+    "canonical": "https://app.example.com"
+  },
+  "inputs_schema": {
+    "type": "object",
+    "properties": {
+      "account_id": { "type": "string", "minLength": 1 }
+    },
+    "required": ["account_id"],
+    "additionalProperties": false
+  },
+  "outputs_schema": {
+    "type": "object",
+    "properties": {
+      "balance": { "type": "number" },
+      "currency": { "type": "string" }
+    },
+    "required": ["balance", "currency"],
+    "additionalProperties": false
+  },
+  "effects": [
+    { "kind": "net", "target": "api.example.com", "methods": ["GET"] },
+    { "kind": "session", "ref": "session:example-app" },
+    { "kind": "read", "target": "dom:app.example.com" }
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "kind": "http",
+      "deterministic": true,
+      "spec": {
+        "method": "GET",
+        "url": "https://api.example.com/v1/accounts/${account_id}/balance",
+        "extract": { "jsonpath": "$" }
+      },
+      "requires": [],
+      "evidence_ids": ["evd_placeholder"]
+    },
+    {
+      "id": "n1",
+      "kind": "transform",
+      "deterministic": true,
+      "spec": {
+        "map": { "balance": "balance", "currency": "currency" }
+      },
+      "requires": ["n0"],
+      "evidence_ids": ["evd_placeholder"]
+    }
+  ],
+  "edges": [{ "from": "n0", "to": "n1" }],
+  "preconditions": [
+    {
+      "id": "pre_auth",
+      "kind": "session",
+      "check": "session_valid",
+      "evidence_ids": ["evd_placeholder"]
+    }
+  ],
+  "postconditions": [
+    {
+      "id": "post_shape",
+      "kind": "schema",
+      "check": "outputs_match_schema"
+    },
+    {
+      "id": "post_balance",
+      "kind": "range",
+      "check": "balance >= 0",
+      "evidence_ids": ["evd_placeholder"]
+    }
+  ],
+  "uncertainty": { "fraction": 0, "classes": [] },
+  "limits": ["يتطلب جلسة مسجّلة إن حُجب المسار العام"],
+  "unsupported": ["إن تغيّر مسار /account يدويًا فقد تحتاج إعادة تجميع"],
+  "evidence_ids": ["evd_placeholder"]
+}

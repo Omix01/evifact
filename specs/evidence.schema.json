@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evifact.dev/specs/evidence.schema.json",
+  "title": "Evifact Evidence Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_format",
+    "id",
+    "subject",
+    "producer",
+    "observation",
+    "limits",
+    "captured_at",
+    "session_ref",
+    "prev_hash",
+    "seq",
+    "sig"
+  ],
+  "properties": {
+    "evidence_format": {
+      "const": "evifact.evidence/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^evd_[0-9a-f]{64}$"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity"
+      ],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "canonical"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "web-origin",
+                "http-origin",
+                "cli",
+                "app",
+                "file",
+                "binary",
+                "custom",
+                "grpc-origin",
+                "event-source",
+                "mcp-endpoint",
+                "a2a-endpoint"
+              ]
+            },
+            "canonical": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attributes": {
+              "type": "object"
+            }
+          }
+        },
+        "display": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "local_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "adapter",
+            "human",
+            "agent",
+            "compiler",
+            "verifier",
+            "import"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "summary",
+        "data",
+        "data_hash"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "http-exchange",
+            "dom-diff",
+            "a11y-snapshot",
+            "cli-io",
+            "file-diff",
+            "screen-state",
+            "custom"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "data_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_ref": {
+      "type": "string",
+      "pattern": "^session:"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sig": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "$defs": {
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "key_id",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "ed25519"
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

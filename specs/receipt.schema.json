@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evifact.dev/specs/receipt.schema.json",
+  "title": "Evifact Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_format",
+    "id",
+    "run_id",
+    "capability_id",
+    "version",
+    "manifest_hash",
+    "inputs_digest",
+    "outputs_digest",
+    "started_at",
+    "finished_at",
+    "outcome",
+    "verdict",
+    "effects_observed",
+    "evidence_events",
+    "reused_evidence_ids",
+    "limits",
+    "signature"
+  ],
+  "properties": {
+    "receipt_format": { "const": "evifact.receipt/v1" },
+    "id": { "type": "string", "pattern": "^rcpt_[a-zA-Z0-9_-]+$" },
+    "run_id": { "type": "string", "pattern": "^run_[a-zA-Z0-9_-]+$" },
+    "capability_id": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "manifest_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "inputs_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "outputs_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "outcome": {
+      "type": "string",
+      "enum": ["succeeded", "failed", "blocked", "handed_off", "cancelled", "timed_out"]
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "postconditions_passed"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "postconditions_passed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "effects_observed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "target", "allowed"],
+        "properties": {
+          "kind": { "type": "string" },
+          "target": { "type": "string" },
+          "method": { "type": "string" },
+          "allowed": { "type": "boolean" },
+          "blocked": { "type": "boolean" }
+        }
+      }
+    },
+    "evidence_events": { "type": "array", "items": { "type": "string" } },
+    "reused_evidence_ids": { "type": "array", "items": { "type": "string" } },
+    "limits": { "type": "array", "items": { "type": "string" } },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "value"],
+      "properties": {
+        "alg": { "const": "ed25519" },
+        "key_id": { "type": "string" },
+        "value": { "type": "string" }
+      }
+    }
+  }
+}

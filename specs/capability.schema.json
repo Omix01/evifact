@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evifact.dev/specs/capability.schema.json",
+  "title": "Evifact Capability IR v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ir_version",
+    "capability_id",
+    "version",
+    "name",
+    "when_to_use",
+    "target",
+    "inputs_schema",
+    "outputs_schema",
+    "effects",
+    "nodes",
+    "edges",
+    "preconditions",
+    "postconditions",
+    "uncertainty",
+    "limits",
+    "unsupported",
+    "evidence_ids"
+  ],
+  "properties": {
+    "ir_version": {
+      "const": "evifact.ir/v1"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^cap_[a-z0-9][a-z0-9_-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "when_to_use": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "canonical"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "web-origin",
+            "http-origin",
+            "grpc-origin",
+            "event-source",
+            "mcp-endpoint",
+            "a2a-endpoint",
+            "cli",
+            "app",
+            "file",
+            "binary",
+            "custom"
+          ]
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "inputs_schema": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "object"
+        }
+      }
+    },
+    "outputs_schema": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "object"
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      },
+      "minItems": 1
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "minItems": 1
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "postconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fraction",
+        "classes"
+      ],
+      "properties": {
+        "fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "net",
+            "session",
+            "read",
+            "write",
+            "exec",
+            "ui",
+            "fs",
+            "clipboard",
+            "download"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ref": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "deterministic",
+        "spec",
+        "requires",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "http",
+            "browser.navigate",
+            "browser.locate",
+            "browser.click",
+            "browser.type",
+            "browser.press",
+            "browser.select",
+            "browser.upload",
+            "browser.scroll",
+            "browser.extract",
+            "browser.wait_until",
+            "cli.exec",
+            "fs.read",
+            "fs.write",
+            "transform",
+            "assert",
+            "branch",
+            "model_classify",
+            "grpc",
+            "mcp.call",
+            "a2a.call",
+            "event.emit",
+            "event.consume",
+            "webhook.receive"
+          ]
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "spec": {
+          "type": "object"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "check"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

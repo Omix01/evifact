@@ -1,0 +1,91 @@
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+name: Feature or capability proposal
+description: Propose a new capability, adapter, command, or behavior. Value first, solution second.
+title: "feat: "
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Evifact has a value gate (`docs/25`, `ADR-0044`): features must justify themselves.
+        Please describe the workflow and the repeated cost before proposing an implementation.
+
+        References: [Value gate — docs/25](https://github.com/Omix01/evifact/blob/main/docs/25-value-stress-test-and-critical-questions.md) · [Contributing](https://github.com/Omix01/evifact/blob/main/CONTRIBUTING.md)
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I searched existing issues, Discussions, and ADRs for this idea.
+          required: true
+        - label: I read the non-claims and current scope (`docs/23` §6.1, `docs/24`, `docs/25`).
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / workflow
+      description: What real workflow is painful today, and who feels it?
+      placeholder: "Every week I ... and currently ..."
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: Repeats per month (R)
+      description: Roughly how many times per month does this workflow run?
+      placeholder: "e.g. 200"
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Current cost / error cost
+      description: Time or LLM calls wasted, or the cost when it fails. Measured numbers if available.
+      placeholder: "~4 min and 30k tokens per run; failure costs ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should Evifact do? Keep it capability-shaped (one job, declared effects).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing tools, scripts, or simpler options and why they are not enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Where does it belong?
+      options:
+        - Core (M0 vertical slice)
+        - Core hardening (M1+)
+        - Optional built-in adapter
+        - External/community adapter
+        - Docs or templates only
+        - Unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Can you help?
+      options:
+        - "Yes — I can implement or prototype it"
+        - "Yes — I can test / write examples"
+        - "Yes — I can help with docs or translation"
+        - "No — proposal only"
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Security, privacy, or safety concerns
+      description: Effects, secrets, personal data, writes, sandboxing, or abuse potential.
+    validations:
+      required: false

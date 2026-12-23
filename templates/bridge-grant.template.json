@@ -1,0 +1,30 @@
+{
+  "grant_format": "evifact.bridge-grant/v1",
+  "id": "grt_example",
+  "subject": {
+    "type": "user|agent|policy",
+    "id": "local-user"
+  },
+  "bridge": {
+    "kind": "evifact-extension|cdp-attach|bidi|tool-bridge|http|cli",
+    "id": "evifact-extension:chrome-default"
+  },
+  "scope": {
+    "origins": ["https://app.example.com"],
+    "tabs": ["*"],
+    "categories": ["observe", "read", "navigate"],
+    "write_limits": {
+      "max_calls_per_hour": 0,
+      "max_amount": 0
+    }
+  },
+  "status": "granted",
+  "created_at": "2026-12-23T10:00:00.000Z",
+  "expires_at": "2026-12-24T10:00:00.000Z",
+  "decided_by": "local-user",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "k_example",
+    "value": "base64_signature_placeholder"
+  }
+}

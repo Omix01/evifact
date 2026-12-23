@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  # Enable when Cargo manifests exist.
+  # - package-ecosystem: "cargo"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   open-pull-requests-limit: 10
+  #   groups:
+  #     rust-patch-minor:
+  #       update-types: ["minor", "patch"]
+  #     rust-major:
+  #       update-types: ["major"]
+  #   commit-message:
+  #     prefix: "build"
+  #     include: "scope"
+
+  # Enable when npm lockfiles exist under packages/.
+  # - package-ecosystem: "npm"
+  #   directory: "/packages"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   open-pull-requests-limit: 10
+  #   groups:
+  #     npm-patch-minor:
+  #       update-types: ["minor", "patch"]
+  #   commit-message:
+  #     prefix: "build"
+  #     include: "scope"

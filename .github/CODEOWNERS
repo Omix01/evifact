@@ -1,0 +1,18 @@
+# Replace @evifact-labs/maintainers with a real GitHub team or user.
+# The last matching pattern takes precedence.
+
+*                       @evifact-labs/maintainers
+
+/.github/               @evifact-labs/maintainers
+/SECURITY.md            @evifact-labs/maintainers
+/docs/07-*              @evifact-labs/maintainers
+/docs/12-*              @evifact-labs/maintainers
+/docs/17-*              @evifact-labs/maintainers
+/docs/23-*              @evifact-labs/maintainers
+/specs/                 @evifact-labs/maintainers
+/templates/github/      @evifact-labs/maintainers
+
+# When code lands, add area owners, for example:
+# /crates/ev-vm/        @evifact-labs/core
+# /crates/ev-bridge-*/  @evifact-labs/bridges
+# /packages/studio/     @evifact-labs/studio

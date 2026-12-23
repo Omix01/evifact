@@ -1,0 +1,76 @@
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+name: Design RFC / ADR proposal
+description: Propose or challenge an architecture, language, security, or process decision.
+title: "rfc: "
+labels: ["design-rfc", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Durable decisions live in `docs/12-decisions-and-glossary.md` as ADRs.
+        Use this form to start the discussion; a maintainer will assign an ADR number.
+
+        References: [Decision log — docs/12](https://github.com/Omix01/evifact/blob/main/docs/12-decisions-and-glossary.md) · [ADR template](https://github.com/Omix01/evifact/blob/main/templates/adr-template.md)
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What problem or constraint forces a decision now? Link related docs/ADRs.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Proposed decision
+      description: State the decision in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: At least one real alternative, with why it was not chosen.
+    validations:
+      required: true
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Consequences
+      description: What becomes easier, what becomes harder, what must change in docs/code?
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security, privacy, and threat-model impact
+      description: Effects on taint/CaMeL separation, writes, approvals, supply chain, or privacy.
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documents affected
+      description: Which docs, schemas, or ADRs must change?
+      placeholder: "docs/07, docs/17, specs/manifest.schema.json"
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Why now?
+      options:
+        - Blocks the M0 vertical slice
+        - Blocks a later milestone gate
+        - Corrects a conflict or error in current docs
+        - Exploration — can wait
+    validations:
+      required: true
+  - type: checkboxes
+    id: conflicts
+    attributes:
+      label: Conflicts and non-claims
+      options:
+        - label: This does not introduce an unsupported claim (zero errors, formally verified, exactly-once, universal connectors).
+          required: true
+        - label: I checked `docs/24` conflict register C-01…C-08 for overlaps.
+          required: true

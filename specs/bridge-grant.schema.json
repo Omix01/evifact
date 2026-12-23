@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evifact.dev/specs/bridge-grant.schema.json",
+  "title": "Evifact Bridge Grant v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grant_format",
+    "id",
+    "subject",
+    "bridge",
+    "scope",
+    "status",
+    "created_at",
+    "expires_at",
+    "decided_by",
+    "signature"
+  ],
+  "properties": {
+    "grant_format": { "const": "evifact.bridge-grant/v1" },
+    "id": { "type": "string", "pattern": "^grt_[a-zA-Z0-9_-]+$" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["user", "agent", "policy"] },
+        "id": { "type": "string" }
+      }
+    },
+    "bridge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["evifact-extension", "cdp-attach", "bidi", "tool-bridge", "http", "cli", "os-ui"]
+        },
+        "id": { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origins", "tabs", "categories", "write_limits"],
+      "properties": {
+        "origins": { "type": "array", "items": { "type": "string" } },
+        "tabs": { "type": "array", "items": { "type": "string" } },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["observe", "read", "navigate", "network", "input", "write", "exec_script", "storage", "downloads", "handoff"]
+          }
+        },
+        "write_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_calls_per_hour", "max_amount"],
+          "properties": {
+            "max_calls_per_hour": { "type": "integer", "minimum": 0 },
+            "max_amount": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "status": { "type": "string", "enum": ["requested", "granted", "revoked", "expired"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "decided_by": { "type": "string" },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "value"],
+      "properties": {
+        "alg": { "const": "ed25519" },
+        "key_id": { "type": "string" },
+        "value": { "type": "string" }
+      }
+    }
+  }
+}

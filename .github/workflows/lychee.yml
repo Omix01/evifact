@@ -1,0 +1,27 @@
+name: lychee
+
+# Free, stateless link checker. Runs weekly / on demand (not on every PR) because
+# external links can be flaky or rate-limited. No write permissions or issue spam.
+# Reference: https://github.com/lycheeverse/lychee-action
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      # Pin to a full commit SHA before enabling.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      # v2.9.0 observed as latest release on 2026-07-09 (Dec 2026 docs); pin the SHA.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
+        with:
+          args: --no-progress --accept 200,206,429 './**/*.md'
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

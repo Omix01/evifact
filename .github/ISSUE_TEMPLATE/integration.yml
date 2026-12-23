@@ -1,0 +1,102 @@
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+name: Integration / adapter request
+description: Request support for a real system or protocol (tracked at support levels L0–L5).
+title: "integration: "
+labels: ["integration", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Integration support is honest and staged (`docs/26` §0): `described → authored →
+        contract_tested → live_read_verified → write_canary_verified → pilot_proven`.
+        Requesting support does not mean it ships.
+
+        References: [Integration mechanics — docs/26](https://github.com/Omix01/evifact/blob/main/docs/26-real-integration-mechanics.md) · [Reliability & standards — docs/23](https://github.com/Omix01/evifact/blob/main/docs/23-reliability-and-integration-standards.md)
+        Requesting support does not mean it ships.
+  - type: input
+    id: system
+    attributes:
+      label: System / product
+      placeholder: "e.g. GitHub REST API, Jira Cloud, internal order service"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Interface surface
+      multiple: true
+      options:
+        - HTTP / REST (OpenAPI available?)
+        - GraphQL
+        - gRPC
+        - Webhooks / events (AsyncAPI?)
+        - MCP server
+        - A2A agent
+        - CLI
+        - Local files / database
+        - Browser UI only (no API)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or date of the API/protocol
+      placeholder: "e.g. API v2026-10-01, protocol v1.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: target-level
+    attributes:
+      label: Smallest useful support level
+      options:
+        - L1 authored — examples/recipes only
+        - L2 contract_tested — local fixtures/conformance
+        - L3 live_read_verified — read-only against real system
+        - L4 write_canary_verified — tests writes against a canary/sandbox
+        - L5 pilot_proven — proven in a real pilot
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Real use case and monthly frequency
+      description: What workflow would use this, and how often?
+    validations:
+      required: true
+  - type: textarea
+    id: auth
+    attributes:
+      label: Authentication and consent
+      description: Auth flow (OAuth 2.x, API key, mTLS, none), scopes, token lifetime, whether DPoP is advertised. Never paste secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: writes
+    attributes:
+      label: Write operations and idempotency
+      description: Which writes exist? Does the system accept idempotency keys or provide lookup/reconciliation?
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Public documentation or schema links
+      description: Links to OpenAPI/AsyncAPI/event schemas/auth docs (public or sanitized).
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Testability without credentials
+      description: Can local fixtures/mocks cover the contract? Is there a sandbox or demo tenant?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Integration rules
+      options:
+        - label: I am not asking for a universal connector or an "exactly-once" guarantee.
+          required: true
+        - label: I understand credentials never go into specs or issues, only refs (`cookie:x`, `session:x`).
+          required: true

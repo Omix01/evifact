@@ -1,0 +1,28 @@
+# Path-based labels for actions/labeler.
+# Label names must exist in the repository (see labels.yml).
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "README*.md"
+          - "*.md"
+spec:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "specs/**"
+area-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "templates/**"
+area-ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+area-core:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "crates/**"
+area-studio:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/**"

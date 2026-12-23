@@ -1,0 +1,48 @@
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+name: Documentation or standard-reference issue
+description: Fix a typo, clarify a doc, or update a standard/version reference.
+title: "docs: "
+labels: ["docs", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        References: [Docs index](https://github.com/Omix01/evifact/blob/main/docs/PROJECT_STRUCTURE.md) · [Standards register — docs/17](https://github.com/Omix01/evifact/blob/main/docs/17-standards-and-techniques.md) · [Contributing](https://github.com/Omix01/evifact/blob/main/CONTRIBUTING.md)
+  - type: input
+    id: page
+    attributes:
+      label: File or section
+      placeholder: "docs/17-standards-and-techniques.md §…"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the sentence/table if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix
+      description: What should it say instead?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and date
+      description: Standard/body URL, version, status (draft/recommendation/approved), date checked.
+      placeholder: "https://... — checked 2026-12-23 — status: …"
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This does not require changing an ADR decision; otherwise I will open a design RFC.
+          required: true
+        - label: I updated Arabic/English consistency where the same claim appears in both.
+          required: false

@@ -1,0 +1,36 @@
+// program.template.ev — مثال برنامج Ev (script) يستدعي قدرة مختومة.
+// الفحص: evifact check templates/program.template.ev
+// التشغيل: evifact run templates/program.template.ev -- --accounts A1,A2 --json
+
+type AccountRow = {
+  id: Text,
+  balance: Num,
+  currency: Text,
+  error: Text?,
+}
+
+fn to_row(id: Text, r: { balance: Num, currency: Text }) -> AccountRow {
+  { id: id, balance: r.balance, currency: r.currency, error: null }
+}
+
+let raw_accounts = args.flag("accounts") ?? "A1"
+let accounts = raw_accounts |> text.split(",") |> map(|s| text.normalize(s)) |> filter(|s| s != "")
+
+let rows = for id in accounts {
+  try {
+    let r = read_account_balance(account_id=id)
+    to_row(id, r)
+  } catch e {
+    { id: id, balance: 0, currency: "N/A", error: e.code }
+  }
+}
+
+let usd_rows = rows |> filter(|r| r.currency == "USD" && r.error == null)
+let total_usd = usd_rows |> map(|r| r.balance) |> sum()
+
+return {
+  rows: rows,
+  count: rows.len(),
+  total_usd: total_usd,
+  summary: "accounts: {rows.len()} | USD total: {total_usd}",
+}

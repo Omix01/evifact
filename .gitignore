@@ -1,0 +1,30 @@
+# Build outputs
+/target/
+/dist/
+/_site/
+/packages/*/dist/
+/packages/*/node_modules/
+node_modules/
+
+# Local browser/daemon state, evidence, logs, credentials
+.evifact/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Coverage / temp
+coverage/
+*.log
+tmp/

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evifact.dev/specs/program.schema.json",
+  "title": "Evifact Canonical Program AST v1",
+  "description": "Canonical JSON AST for an Ev (.ev) program or script. Hashed with JCS and sealed in manifests when compiled to a capability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["program_format", "language_version", "imports", "types", "functions", "caps", "tests", "script"],
+  "properties": {
+    "program_format": { "const": "evifact.program/v1" },
+    "language_version": { "const": "evifact.language/v1" },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "alias"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "alias": { "$ref": "#/$defs/ident" }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "$ref": "#/$defs/ident" },
+          "type": { "$ref": "#/$defs/typeExpr" }
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "params", "return_type", "effects", "body"],
+        "properties": {
+          "name": { "$ref": "#/$defs/ident" },
+          "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
+          "return_type": { "$ref": "#/$defs/typeExpr" },
+          "effects": { "$ref": "#/$defs/effects" },
+          "body": { "$ref": "#/$defs/block" }
+        }
+      }
+    },
+    "caps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "params", "return_type", "when", "requires", "ensures", "approve", "limits", "effects", "body"],
+        "properties": {
+          "name": { "$ref": "#/$defs/ident" },
+          "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
+          "return_type": { "$ref": "#/$defs/typeExpr" },
+          "when": { "type": "string" },
+          "requires": { "type": "array", "items": { "$ref": "#/$defs/expr" } },
+          "ensures": { "type": "array", "items": { "$ref": "#/$defs/expr" } },
+          "approve": { "type": "array", "items": { "type": "string" } },
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "timeout": { "type": "string" },
+              "fuel": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+              "memory": { "type": "string" }
+            }
+          },
+          "effects": { "$ref": "#/$defs/effects" },
+          "body": { "$ref": "#/$defs/block" }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "body"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "body": { "$ref": "#/$defs/block" }
+        }
+      }
+    },
+    "script": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/block" }
+      ]
+    }
+  },
+  "$defs": {
+    "ident": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "col", "end_line", "end_col"],
+      "properties": {
+        "line": { "type": "integer", "minimum": 1 },
+        "col": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "end_col": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "param": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "$ref": "#/$defs/ident" },
+        "type": { "$ref": "#/$defs/typeExpr" }
+      }
+    },
+    "typeExpr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["primitive", "named", "option", "list", "map", "secret", "data", "record", "union", "literal_union", "refinement"]
+        },
+        "name": { "type": "string" },
+        "inner": { "$ref": "#/$defs/typeExpr" },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type"],
+            "properties": {
+              "name": { "$ref": "#/$defs/ident" },
+              "type": { "$ref": "#/$defs/typeExpr" }
+            }
+          }
+        },
+        "variants": { "type": "array", "items": { "$ref": "#/$defs/typeExpr" } },
+        "values": { "type": "array", "items": { "type": "string" } },
+        "base": { "$ref": "#/$defs/typeExpr" },
+        "min": { "type": ["number", "integer"] },
+        "max": { "type": ["number", "integer"] },
+        "min_len": { "type": "integer", "minimum": 0 },
+        "max_len": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["net", "session", "read", "write", "exec", "fs", "ui", "assist", "secret", "declassify", "clock", "rand", "download", "clipboard"]
+          },
+          "scope": { "type": "string" },
+          "methods": { "type": "array", "items": { "type": "string" } },
+          "cmd": { "type": "array", "items": { "type": "string" } },
+          "mode": { "type": "string", "enum": ["read", "write"] },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["wildcard", "var", "literal", "some", "none", "record", "list", "or"] },
+        "name": { "type": "string" },
+        "value": {},
+        "inner": { "$ref": "#/$defs/pattern" },
+        "fields": { "type": "array", "items": { "type": "object" } },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+        "alternatives": { "type": "array", "items": { "$ref": "#/$defs/pattern" } }
+      }
+    },
+    "arg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "name": { "$ref": "#/$defs/ident" },
+        "value": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statements", "result"],
+      "properties": {
+        "statements": { "type": "array", "items": { "$ref": "#/$defs/stmt" } },
+        "result": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/expr" }
+          ]
+        }
+      }
+    },
+    "stmt": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["let", "return", "assert", "trace", "with", "raise"] },
+        "pattern": { "$ref": "#/$defs/pattern" },
+        "name": { "type": "string" },
+        "type": { "$ref": "#/$defs/typeExpr" },
+        "expr": { "$ref": "#/$defs/expr" },
+        "message": { "type": "string" },
+        "body": { "$ref": "#/$defs/block" },
+        "span": { "$ref": "#/$defs/span" }
+      }
+    },
+    "expr": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "literal", "text", "template", "var", "record", "list", "lambda",
+            "call", "method_call", "field", "optional_field", "index", "if",
+            "match", "for", "try", "par", "pipe", "binary", "unary",
+            "option_default", "schema", "raise", "block"
+          ]
+        },
+        "value": {},
+        "parts": { "type": "array", "items": { "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/expr" }] } },
+        "name": { "type": "string" },
+        "entries": { "type": "array", "items": { "type": "object", "required": ["value"], "properties": { "key": {}, "value": { "$ref": "#/$defs/expr" } } } },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/expr" } },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/ident" } },
+        "callee": { "$ref": "#/$defs/expr" },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/arg" } },
+        "receiver": { "$ref": "#/$defs/expr" },
+        "method": { "type": "string" },
+        "object": { "$ref": "#/$defs/expr" },
+        "field": { "type": "string" },
+        "target": { "$ref": "#/$defs/expr" },
+        "index": { "$ref": "#/$defs/expr" },
+        "cond": { "$ref": "#/$defs/expr" },
+        "then": { "$ref": "#/$defs/block" },
+        "else": { "anyOf": [{ "$ref": "#/$defs/block" }, { "$ref": "#/$defs/expr" }, { "type": "null" }] },
+        "scrutinee": { "$ref": "#/$defs/expr" },
+        "arms": { "type": "array", "items": { "type": "object", "additionalProperties": true, "required": ["pattern", "body"], "properties": { "pattern": { "$ref": "#/$defs/pattern" }, "guard": { "$ref": "#/$defs/expr" }, "body": { "anyOf": [{ "$ref": "#/$defs/expr" }, { "$ref": "#/$defs/block" }] } } } },
+        "iterable": { "$ref": "#/$defs/expr" },
+        "body": { "$ref": "#/$defs/block" },
+        "ok": { "$ref": "#/$defs/block" },
+        "catch_name": { "$ref": "#/$defs/ident" },
+        "catch": { "$ref": "#/$defs/block" },
+        "branches": { "type": "array", "items": { "$ref": "#/$defs/expr" } },
+        "left": { "$ref": "#/$defs/expr" },
+        "op": { "type": "string" },
+        "right": { "$ref": "#/$defs/expr" },
+        "operand": { "$ref": "#/$defs/expr" },
+        "fallback": { "$ref": "#/$defs/expr" },
+        "type": { "$ref": "#/$defs/typeExpr" },
+        "span": { "$ref": "#/$defs/span" }
+      }
+    }
+  }
+}
