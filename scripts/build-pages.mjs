@@ -119,11 +119,19 @@ function isBlockStart(line) {
   );
 }
 
+function stripHtmlComments(text) {
+  let out = text;
+  let previous;
+  do {
+    previous = out;
+    out = out.replace(/<!--[\s\S]*?(?:--!?>|$)/g, '');
+  } while (out !== previous);
+  return out;
+}
+
 function renderMarkdown(md, pageRel, outRel, lang) {
-  const lines = md
+  const lines = stripHtmlComments(md)
     .replace(/\r\n?/g, '\n')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<!--/g, '')
     .split('\n');
   const html = [];
   const seen = new Map();
