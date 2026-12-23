@@ -9,7 +9,7 @@
 | `evifact run x.ev` | Ev program | AST → Scan → Bytecode → VM | Grant session/commands only |
 | `evifact run -e '...'` | Live Ev program | Same path (unsealed) | Same grants + no writing None `--allow-writes` |
 | `evifact run -` | Ev from `stdin` | Same path | Same grants |
-| `evifact call <cap>` | Sealed Capability + JSON/Varargs | IR/Bytecode Capability | Explicit Grant + `allowWrites` Writeable |
+| `evifact call <cap>` | Sealed Capability + JSON/Varargs | IR/Bytecode Capability | Explicit Grant + `allowWrites` Writable |
 | `evifact do "<intent>"` | Natural Language | Research → Plan Ev → Examine → View → Execute | Requests grants when needed; Doesn't automatically write |
 | `evifact mcp` / `evifact_run` | MCP Tool | AST JSON or Ev Text | Grant Server/Client |
 | `http /v1/run` | Ev/JSON AST | Same engine | Token + session grant |
