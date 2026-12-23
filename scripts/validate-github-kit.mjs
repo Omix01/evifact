@@ -241,7 +241,15 @@ if (!exists(prPath)) {
   }
   if (!pr.includes('CONTRIBUTING.md')) errors.push('PULL_REQUEST_TEMPLATE.md does not reference CONTRIBUTING.md');
   if (!pr.includes('git commit -s')) errors.push('PULL_REQUEST_TEMPLATE.md does not mention DCO sign-off command (git commit -s)');
-  if (!pr.includes('https://developercertificate.org/')) warnings.push('PULL_REQUEST_TEMPLATE.md: add DCO reference URL');
+  const hasDcoLink = [...pr.matchAll(/https?:\/\/\S+/g)].some((m) => {
+    try {
+      const u = new URL(m[0]);
+      return u.protocol === 'https:' && u.hostname === 'developercertificate.org';
+    } catch {
+      return false;
+    }
+  });
+  if (!hasDcoLink) warnings.push('PULL_REQUEST_TEMPLATE.md: add DCO reference URL');
 }
 
 // ---------- Labels and labeler cross-check ----------

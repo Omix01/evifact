@@ -5,13 +5,14 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       # Either allow GitHub Actions to create pull requests in repository settings,
       # or use a dedicated GitHub App token (preferred). Pin to a full commit SHA.
