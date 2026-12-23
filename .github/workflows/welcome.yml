@@ -23,10 +23,10 @@ jobs:
       - uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          issue_message: |
             Thanks for opening your first issue. A maintainer will triage it (best effort).
             Please make sure no secrets or personal data are included — and read CONTRIBUTING.md.
-          pr-message: |
+          pr_message: |
             Thanks for your first pull request. Please confirm commits are DCO signed off
             (`git commit -s`) and that the checklist in the PR template is complete.
             See CONTRIBUTING.md for review expectations.
