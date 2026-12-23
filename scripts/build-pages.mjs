@@ -123,6 +123,7 @@ function renderMarkdown(md, pageRel, outRel, lang) {
   const lines = md
     .replace(/\r\n?/g, '\n')
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<!--/g, '')
     .split('\n');
   const html = [];
   const seen = new Map();
