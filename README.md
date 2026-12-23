@@ -7,7 +7,7 @@
 
 _Observe once. Verify. Seal. Reuse without the LLM._
 
-[العربية](README.ar.md) · [Docs index](docs/PROJECT_STRUCTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[العربية](README.ar.md) · [Docs index](docs/en/PROJECT_STRUCTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -30,17 +30,21 @@ Design principles:
 
 ## Documentation
 
-The full plan lives in [`docs/`](docs/) (Arabic narrative with English technical terms):
+The full plan lives in [`docs/en/`](docs/en/) (English) and [`docs/`](docs/) (Arabic originals):
 
-- [Docs index and repository structure](docs/PROJECT_STRUCTURE.md)
-- [Decisions and ADRs](docs/12-decisions-and-glossary.md)
-- [Standards and verification matrix](docs/30-standards-verification-and-free-bots.md)
-- [Free-plan hardening, GitHub Pages, and must-haves](docs/31-free-plan-hardening-pages-and-must-haves.md)
-- [GitHub repository blueprint and launch](docs/28-github-repo-blueprint-and-launch.md)
-- [Repo config, bots, and templates](docs/29-repo-config-bots-and-templates.md)
+> The English docs are a machine-assisted translation of the Arabic planning originals; where nuance matters, the Arabic files in `docs/` are authoritative.
 
-The documentation site is generated automatically from `README.md` and `docs/*.md`
-by [`scripts/build-pages.mjs`](scripts/build-pages.mjs) and deployed to GitHub Pages.
+- [Docs index and repository structure](docs/en/PROJECT_STRUCTURE.md)
+- [Decisions and ADRs](docs/en/12-decisions-and-glossary.md)
+- [Standards and verification matrix](docs/en/30-standards-verification-and-free-bots.md)
+- [Free-plan hardening, GitHub Pages, and must-haves](docs/en/31-free-plan-hardening-pages-and-must-haves.md)
+- [GitHub repository blueprint and launch](docs/en/28-github-repo-blueprint-and-launch.md)
+- [Repo config, bots, and templates](docs/en/29-repo-config-bots-and-templates.md)
+
+The documentation site defaults to English and offers an Arabic switch (remembered in
+localStorage). It is generated automatically from `README.md`, `README.ar.md`,
+`docs/en/*.md`, and `docs/*.md` by [`scripts/build-pages.mjs`](scripts/build-pages.mjs)
+and deployed to GitHub Pages.
 
 ## Repository layout
 
