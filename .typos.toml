@@ -1,0 +1,7 @@
+# Typos configuration — see https://github.com/crate-ci/typos
+[default.extend-words]
+COSE = "COSE" # CBOR Object Signing and Encryption (RFC 9052)
+RTO = "RTO"   # Recovery Time Objective
+
+[default.extend-identifiers]
+treVM = "treVM" # project name cited in docs/13

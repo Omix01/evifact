@@ -1,7 +1,7 @@
 name: labeler
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   label:
+    # Fork PR tokens are read-only; label same-repo PRs only.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       # Does not check out PR code; it reads the changed-file list via the API.

@@ -4,18 +4,21 @@ name: welcome
 on:
   issues:
     types: [opened]
-  pull_request_target:
+  pull_request:
     types: [opened]
 
 permissions:
+  contents: read
   issues: write
   pull-requests: write
 
 jobs:
   welcome:
+    # Fork PR tokens are read-only; welcome fork PRs is skipped (issues still work).
+    if: github.event_name == 'issues' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      # Safe use of pull_request_target: posts a comment only; never checks out code.
+      # Posts a comment only; never checks out code.
       # Pin to a full commit SHA before enabling.
       - uses: actions/first-interaction@3c71ce730280171fd1cfb57c00c774f8998586f7
         with:

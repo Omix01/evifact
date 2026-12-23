@@ -9,7 +9,7 @@
 1. **«مجاني للأبد» ليس مصطلحًا تعاقديًا موحدًا**: GitHub يقدّم بعض الميزات مجانًا للمستودعات العامة، ومزوّد مثل `pre-commit.ci` يكتب «always free for open source repositories» على صفحته، وآخرون يقدّمون طبقة مجتمعية. قد تتغير الشروط أو الحدود؛ لذلك نلتزم بقاعدة: **لا نعتمد على خدمة خارجية في بوابة الدمج الحرجة**، وأي خدمة خارجية تُضاف optional ولها زر إيقاف.
 2. **«بلا أي مشكلة» مستحيل**؛ البديل: تقليل المخاطر إلى حد مقبول عبر:
    - تفضيل **GitHub الأصلي** ثم **Actions عديمة الحالة** (لا حساب خارجي، لا توكن إضافي، لا رفع كود).
-   - أقل صلاحيات (`contents: read` افتراضيًا)، منع `pull_request_target` مع checkout لكود PR، تثبيت كل Action على **commit SHA**.
+   - أقل صلاحيات (`contents: read` افتراضيًا)، منع `pull_request` مع checkout لكود PR، تثبيت كل Action على **commit SHA**.
    - لا بوتات ترسل الكود لطرف ثالث افتراضيًا (مراجعة LLM/تحليل سحابي اختياري بموافقة صريحة).
    - كل بوت له **مالك وزر إيقاف ومقياس أثر**؛ إن زاد الضجيج يُطفأ.
 3. **المستودع عام (public)** شرط لمعظم المجاني؛ إذا تحوّل لخاص فقد تُطبَّق فواتير/حدود مختلفة (خاصة GitHub Actions وميزات الأمان).
@@ -30,7 +30,7 @@
 | **وصف PR وأدلة التحقق** | قالب PR: What/Why، Type، Scope، Verification (لا ادعاء فحص غير منفَّذ)، Risk/Rollback، Checklist | لا فحص آلي كامل؛ يمكن لاحقًا فحص وجود أقسام | مراجعة المشرف؛ القالب يقلل الأسئلة | **جاهز في الحزمة** |
 | **نماذج Issues** | GitHub Issue Forms YAML: مفاتيح مسموحة، `name`/`description`/`body`، `id` فريد، عناصر `input/textarea/dropdown/checkboxes/markdown/upload`، `required: true|false`، labels معرّفة، `config.yml` بـ`blank_issues_enabled` وروابط HTTPS | `scripts/validate-github-kit.mjs` (مدقّق محلي صفري الاعتماديات) + فتح Issue تجريبي قبل الإطلاق | مراجعة `needs-triage`؛ اكتمال التقرير يقاس | **جاهز في الحزمة** |
 | **وسوم المسار** | `labels.yml` هو المصدر؛ `labeler.yml` يستخدم **نفس** الأسماء (Type/Action/Area canonical) | المدقّق يرفض أي وسم في `labeler.yml` غير موجود في `labels.yml` | وسم بشري للحالة/الأولوية | **جاهز في الحزمة** (أُصلح تعارض أسماء) |
-| **أمان Workflows** | أقل صلاحيات، لا `write-all`، لا `pull_request_target` مع checkout لكود PR، تثبيت SHA، عدم وجود أسرار في YAML | المدقّق يفحص الصلاحيات و`pull_request_target` والـSHA؛ ويُنصح بإضافة `zizmor`/`actionlint` لاحقًا | مراجعة عند إضافة workflow | **جزئي** (SHA وzizmor مؤجلان) |
+| **أمان Workflows** | أقل صلاحيات، لا `write-all`، لا `pull_request` مع checkout لكود PR، تثبيت SHA، عدم وجود أسرار في YAML | المدقّق يفحص الصلاحيات و`pull_request` والـSHA؛ ويُنصح بإضافة `zizmor`/`actionlint` لاحقًا | مراجعة عند إضافة workflow | **جزئي** (SHA وzizmor مؤجلان) |
 | **الوثائق والروابط الداخلية** | Markdown غير فارغ، لا U+FFFD، روابط نسبية تعمل (مع تجاهل كتل الكود)، صحة JSON/JSONC | `scripts/verify-docs.mjs` + `verify_evifact_plan.js` الحالي للخطة | مراجعة المحتوى | **جاهز في الحزمة** (`docs-verify.yml` يشغّل المدقّقين) |
 | **فحص الروابط الخارجية** | رابط خارجي ميت أو محجوب/محدود المعدل | `workflows/lychee.yml` أسبوعيًا/عند الطلب (`lycheeverse/lychee-action`) | لا بوابة PR (لتفادي التقلب) | **جاهز اختياري** |
 | **الأخطاء الإملائية** | تصحيح كلمات في الكود/الوثائق | `workflows/typos.yml` (`crate-ci/typos`) | لا | **جاهز اختياري** |
@@ -80,7 +80,7 @@
 | **`crate-ci/typos`** | تدقيق إملائي | `contents: read`؛ Action عديم الحالة | فشل/تعليق عند الخطأ فقط | **اختياري مفيد** (قالب `typos.yml`) |
 | **`lycheeverse/lychee-action`** | فحص الروابط الخارجية (أحدث إصدار موثّق `v2.9.0` في 9 يوليو 2026) | `contents: read`؛ شبكة فقط | تقرير أسبوعي بلا إغلاق آلي | **اختياري مفيد** (قالب `lychee.yml`) |
 | **`release-please`** | PR إصدار + CHANGELOG + وسم من Conventional Commits | `contents: write`, `pull-requests: write` (أو GitHub App) | PR إصدار واحد | **عند الكود** |
-| **`zizmor` / `actionlint` / `pinact`** | تحليل ساكن لـworkflows، كشف `pull_request_target`/صلاحيات/تثبيت | عديمة الحالة | تقرير | **مستحسن عند إضافة workflows** |
+| **`zizmor` / `actionlint` / `pinact`** | تحليل ساكن لـworkflows، كشف `pull_request`/صلاحيات/تثبيت | عديمة الحالة | تقرير | **مستحسن عند إضافة workflows** |
 | **`cargo-deny` / `cargo-audit` / `cargo-semver-checks` / `cargo-mutants`** | تراخيص/ثغرات/كسر API/جودة اختبارات Rust | عديمة الحالة (شبكة/crates) | دوري | **عند الكود** |
 | **`markdownlint-cli2`** | لنت Markdown | عديم الحالة | قد يعترض على جداول/عناوين عربية طويلة | **اختياري مع إعداد مخفف** |
 
