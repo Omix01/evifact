@@ -3,24 +3,24 @@
 [English](README.md)
 
 > **Evifact** (Evidence + Artifact) — «حوِّل أي تفاعل إلى قدرةٍ مُثبَتة».
-> مشروع مستقل محلي أولًا (**local-first**) لتجميع سلوك التطبيقات والبريدج إلى **قدرات (Capabilities) موثوقة، موقّعة، قابلة للتحقق، وقابلة للتنفيذ بلا LLM**، مع سجل أدلة غير قابل للتغيير، وفرض صلاحيات فعلي، وطبقة سياق رخيصة جدًا للوكلاء.
+> مشروع مستقل محلي أولًا (**local-first**) لتجميع سلوك التطبيقات والجسور إلى **قدرات (Capabilities) موثوقة، موقّعة، قابلة للتحقق، وقابلة للتنفيذ بلا LLM**، مع سجل أدلة غير قابل للتغيير، وفرض صلاحيات فعلي، وطبقة سياق رخيصة جدًا للوكلاء.
 
-هذا المجلد يحتوي **الخطة الكاملة** (الرؤية، البحث، المواصفات، المعمارية، الأمن، الواجهات، خارطة الطريق، المخططات، القرارات، المراجع) قبل كتابة أي كود. الهدف أن تُبنى الأداة بحيث تعتمد عليها مشاريع إنتاجية حقيقية عالية القيمة دون مفاجآت.
+يحتوي هذا المستودع **الخطة الكاملة** (الرؤية، البحث، المواصفات، المعمارية، الأمن، الواجهات، خارطة الطريق، المخططات، القرارات، المراجع) قبل كتابة أي كود. الهدف أن تُبنى الأداة بحيث تعتمد عليها مشاريع إنتاجية حقيقية عالية القيمة دون مفاجآت.
 
 ## خريطة الوثائق
 
 | # | الملف | ماذا يغطي |
 |---|---|---|
-| 00 | [docs/00-executive-summary.md](docs/00-executive-summary.md) | الملخص التنفيذي، الرؤية، المكانة، المقاييس، المبادئ غير القابلة للتفاوض |
+| 00 | [docs/00-executive-summary.md](docs/00-executive-summary.md) | الملخص التنفيذي، الرؤية، التموضع، المقاييس، المبادئ غير القابلة للتفاوض |
 | 01 | [docs/01-prior-art-and-references.md](docs/01-prior-art-and-references.md) | تحليل معمّق لكل المشاريع المرجعية (الثلاثة + مشاريع إضافية) وما نأخذه/نرفضه، والمراجع الكاملة |
 | 02 | [docs/02-product-spec.md](docs/02-product-spec.md) | مواصفة المنتج: المستخدمون، قصص الاستخدام، الوظائف، دورة الحياة، الأمثلة، حالات الفشل |
 | 03 | [docs/03-architecture.md](docs/03-architecture.md) | المعمارية الكاملة: المكوّنات، تدفق البيانات، العمليات، التخزين، الحزم، التقنيات، النشر |
 | 04 | [docs/04-browser-fabric.md](docs/04-browser-fabric.md) | **Browser Fabric**: الوصول إلى المتصفح والإضافات، جسر الإضافة الأولى، CDP/BiDi/MCP/WebMCP، المصفوفة والأمان ودروس `browse-extension-bridge` |
 | 05 | [docs/05-capability-and-evidence-spec.md](docs/05-capability-and-evidence-spec.md) | مواصفة سجل الأدلة، معرّفات الأدلة، IR القدرة، المانيفست، الإيصال، التوقيع، إدارة الإصدارات |
 | 06 | [docs/06-context-and-ai-engine.md](docs/06-context-and-ai-engine.md) | محرك السياق والذكاء: مستويات الموديلات، Code Mode، الإفصاح التدريجي، الكاش، الدقة، التقطير، التقييم |
-| 07 | [docs/07-security-and-trust.md](docs/07-security-and-trust.md) | نموذج التهديد، الصلاحيات، الصندوق، الأسرار، حقن البرومبت، سلامة سلسلة التوريد، الخصوصية |
+| 07 | [docs/07-security-and-trust.md](docs/07-security-and-trust.md) | نموذج التهديد، الصلاحيات، بيئة العزل، الأسرار، حقن الموجّهات، سلامة سلسلة التوريد، الخصوصية |
 | 08 | [docs/08-interfaces-and-integrations.md](docs/08-interfaces-and-integrations.md) | CLI، MCP، Daemon HTTP/WS، SDKs، تكامل Hermes/OpenCode/Claude Code/Codex، UI منفصل |
-| 09 | [docs/09-registry-and-ecosystem.md](docs/09-registry-and-ecosystem.md) | الريجستري، النشر والفحص وإعادة التشغيل النظيف، الحزم، التوافق، الشراكات |
+| 09 | [docs/09-registry-and-ecosystem.md](docs/09-registry-and-ecosystem.md) | السجلّ، النشر والفحص وإعادة التشغيل النظيف، الحزم، التوافق، الشراكات |
 | 10 | [docs/10-roadmap-and-execution.md](docs/10-roadmap-and-execution.md) | خارطة الطريق المرحلية، المهام، معايير الخروج، الفريق، المخاطر، خطة البداية |
 | 11 | [docs/11-testing-ops-and-compatibility.md](docs/11-testing-ops-and-compatibility.md) | الاختبار، الجودة، CI/CD، التوافق، العمليات، SLOs، الترحيل، الإصدارات |
 | 12 | [docs/12-decisions-and-glossary.md](docs/12-decisions-and-glossary.md) | سجل القرارات (ADRs)، المسرد، أسماء بديلة، الأسئلة المفتوحة |
@@ -37,7 +37,7 @@
 | 23 | [docs/23-reliability-and-integration-standards.md](docs/23-reliability-and-integration-standards.md) | **الموثوقية والتكامل الشامل**: SLO/ميزانية خطأ/حرق، تصنيف فشل وإعادة محاولة ومصالحة، محوّلات معيارية (OpenAPI 3.1/3.2، Arazzo 1.1، AsyncAPI 3.1، CloudEvents 1.0.2، Standard Webhooks، RFC 9457/9745/8594، gRPC، JSON-RPC 2.0، MCP، A2A 1.0، SCIM 2.0) ومصفوفة استخدامات كاملة |
 | 24 | [docs/24-llm-native-universal-layer.md](docs/24-llm-native-universal-layer.md) | **الطبقة العالمية القريبة من الـLLM**: عقد LLM-Native (بطاقات ≤60 توكن، أخطاء ≤150 مع fix، صفر LLM في التشغيل)، أي LM في أي مجال، هندسة «بلا أخطاء»، سجل التعارضات المحسومة C-01…C-08 وتوحيد معايير الجودة بلا تعارض |
 | 25 | [docs/25-value-stress-test-and-critical-questions.md](docs/25-value-stress-test-and-critical-questions.md) | **إجهاد القيمة**: النقاط الضعيفة W01–W22، الأسئلة المكثفة Q01–Q40 وإجابات أفضل المشاريع، خريطة أين تنكسر القيمة، معادلة ROI وقواعد التوقف |
-| 26 | [docs/26-real-integration-mechanics.md](docs/26-real-integration-mechanics.md) | **التكامل الفعلي**: مستويات الدعم L0–L5، دورة إدخال المشروع الحقيقي، الآلية على السلك لكل عائلة (OpenAPI/Arazzo، Webhooks/CloudEvents/AsyncAPI، MCP/A2A بدرّي خادم وعميل، gRPC، SCIM، OAuth، Browser Fabric، workflow/CI، CLI/fs)، اختبارات المطابقة، وما لا يُدَّعى |
+| 26 | [docs/26-real-integration-mechanics.md](docs/26-real-integration-mechanics.md) | **التكامل الفعلي**: مستويات الدعم L0–L5، دورة إدخال المشروع الحقيقي، الآلية على السلك لكل عائلة (OpenAPI/Arazzo، Webhooks/CloudEvents/AsyncAPI، MCP/A2A بدورَي خادم وعميل، gRPC، SCIM، OAuth، Browser Fabric، workflow/CI، CLI/fs)، اختبارات المطابقة، وما لا يُدَّعى |
 | 27 | [docs/27-overlooked-dimensions-and-emerging-tech.md](docs/27-overlooked-dimensions-and-emerging-tech.md) | **الأبعاد المغفولة والتقنيات الناشئة**: GAP-01…GAP-14 (OWASP ASI 2026، PQC/NIST IR 8547، SCITT، SLSA 1.1/CycloneDX 1.7، DPoP/SPIFFE، RATS/EAT، CRA/AI Act، الخصوصية، UX، OTel، Wasm، C2PA)، ما يُطبَّق الآن/لاحقًا/يُرفض، ومخاطر الإضافات |
 | 28 | [docs/28-github-repo-blueprint-and-launch.md](docs/28-github-repo-blueprint-and-launch.md) | **مخطط مستودع GitHub والإطلاق**: الاسم/الوصف/Topics/Social Preview، التراخيص (Apache-2.0 + CC-BY-4.0 + DCO)، شجرة المستودع، ملفات المجتمع والحكم والأمان، README إنجليزي/عربي جاهز، الـHook وتسلسل الإطلاق، إعدادات الحماية/CI، ودروس المشاريع الناجحة |
 | 29 | [docs/29-repo-config-bots-and-templates.md](docs/29-repo-config-bots-and-templates.md) | **تهيئة المستودع والبوتات والقوالب**: إعدادات General/Rulesets/Actions/Security، بوتات مسؤولة بصلاحيات وزر إيقاف (DCO، PR title، labeler، Scorecard، release-please…)، قوالب PR/Issues، Labels/Milestones/Projects/Discussions، التفعيل التدريجي والقياس، وحزمة جاهزة في `templates/github/` |
@@ -52,7 +52,7 @@
 1. **الحتمي أولًا**: التجميع مرة واحدة، والتنفيذ المتكرر بلا LLM. الموديل يُستخدم عند التجميع/الغموض فقط.
 2. **لا ادعاء بلا دليل**: كل حقل وشرط استنتاج يحمل `evidence_id` قابلًا للتحقق؛ ويُذكر صراحةً «ما لم يُثبَت».
 3. **الضمانات المقيسة فقط**: لا وعود؛ أرقام نجاح/زمن/حتمية مقيسة ومختومة في المانيفست.
-4. **مخرجات الموديل بيانات لا سلطة**: القدرة تعلن تأثيراتها، والصندوق يفرضها؛ المنتج لا يمنح نفسه صلاحية.
+4. **مخرجات الموديل بيانات لا سلطة**: القدرة تعلن تأثيراتها، وبيئة العزل يفرضها؛ المنتج لا يمنح نفسه صلاحية.
 5. **الكتابة fail-closed**: القراءة افتراضية؛ الكتابة تحتاج `allowWrites` + تأكيد/تجربة جافة + إيصال.
 6. **واجهات عامة فقط**: لا استيلاء على native hosts لإضافات مغلقة ولا بروتوكولات خاصة؛ المتصفح والملحقات عبر واجهات موثقة أو إضافتنا المرافقة بموافقة المستخدم.
 7. **الأسرار مراجع لا قيم**: `session:`/`cookie:`/`keychain:` فقط، مع فحص تسرّب قبل أي نشر.
